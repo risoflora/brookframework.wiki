@@ -1,18 +1,23 @@
-On your Production Server
+**On your Production Server**
+
 This document describes the steps to get TLS working in the Brook 5 Framework, using certificate files from DigiCert for public facing servers, and OpenSSL certificate files for development work using localhost.
 
 This configuration was generously assisted by the author of the Brook 5 Framework, Silvio Clécio
 
-Tags
+**Tags**
+
 I will use this invented tag [!! your !!] to indicate the place where you are supposed to substitute your own value. The opening and closing tags are NOT part of the command string.
 
-Line breaks
+**Line breaks**
+
 Long URLs and DOS commands shown in this document text may be wrapped to more than one line. Be sure to copy the WHOLE URL or command line, AND remove any word wrap characters, before trying to execute them.
 
-Platform
+**Platform**
+
 Microsoft Windows Server 2016 Lazarus 2.0.10, FPC 3.2.0 Brook 5 Framework 5.4.7.0 DigiCert .pem files OpenSSL 1.1.1.10
 
-Assumptions
+**Assumptions**
+
 You are familiar with using the Windows command line, (sometimes called a “DOS” window by us old people) with Administrator privileges.
 
 You have a domain name ready to be used in a Certificate Signing Request (CSR)
@@ -23,7 +28,7 @@ You have a basic understanding of how to program in Free Pascal and have built s
 
 And now you have created a 64bit Windows application in Lazarus and you have placed a TBrookHTTPServer component (let's name it brk_svr) on the app's main window. You have reviewed all the Brook examples in the examples folder.
 
-IMPORTANT: You are at the point where the Brook server is functioning properly, without TLS. You just need to get TLS working.
+**IMPORTANT:** You are at the point where the Brook server is functioning properly, without TLS. You just need to get TLS working.
 
 Let's get started...
 
@@ -35,7 +40,7 @@ In this case, the file you want is
 
 libsagui_tls-3.3.1-windows_amd64.zip
 
-Notice the “_tls” in the name. This is very important. Don't download the similarly named file without the “_tls” in the name. It won't work for our purposes.
+**Notice the “_tls” in the name.** This is very important. **Don't download** the _similarly named_ file without the “_tls” in the name. It won't work for our purposes.
 
 Unzip and place the libsagui-3.dll in the same folder as your application.
 
