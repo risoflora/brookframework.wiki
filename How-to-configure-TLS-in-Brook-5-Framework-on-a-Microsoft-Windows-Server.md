@@ -126,13 +126,13 @@ In the comments of the source code for Brook 5 Framework, TbrookHTTPServerSecuri
 
 Here is that procedure:
 
-`function LoadStringFromFile(const fyl_nm: String; const lst: TStringList): String;`
-`begin`
-  `lst.Clear;`
-  `lst.LoadFromFile(fyl_nm);`
-  `Result := StringReplace(lst.Text, #13#10, '', [rfReplaceAll]);`
-  `lst.Clear;`
-`end;`
+`function LoadStringFromFile(const fyl_nm: String; const lst: TStringList): String;
+begin
+  lst.Clear;
+  lst.LoadFromFile(fyl_nm);
+  Result := StringReplace(lst.Text, #13#10, '', [rfReplaceAll]);
+  lst.Clear;
+end;`
 
 (Update: FreePascal has it's own LoadStringFromFile() function which can be used for the same purpose. I discovered it AFTER I wrote my own.)
 
@@ -140,22 +140,22 @@ Usage:
 
 (My Brook 5 Server component is named “brk_svr”)
 
-`procedure TfrmMain.LoadSecurityParams;    // Run this once at start up (OnCreate of your form)`
-`var lst: TStringList;`
-`begin`
-  `// Loads file contents for properties that contain file names`
-  `// Be aware that you can only run this once, because after the property contains file contents, it no longer contains a file name, so this won't work`
-  `lst := nil;`
-  `try`
-    `lst := TStringList.Create;`
-    `brk_svr.Security.Certificate := LoadStringFromFile(brk_svr.Security.Certificate, lst);  // cert.pem`
-    `brk_svr.Security.PrivateKey := LoadStringFromFile(brk_svr.Security.PrivateKey, lst);  // key.pem`
-    `brk_svr.Security.DHParams := LoadStringFromFile(brk_svr.Security.DHParams, lst);  // dhparams.pem`
-    `brk_svr.Security.Trust := LoadStringFromFile(brk_svr.Security.Trust, lst);   // root.pem`
-  `finally`
-    `lst.Free;`
-  `end;`
-`end;`
+`procedure TfrmMain.LoadSecurityParams;    // Run this once at start up (OnCreate of your form)
+var lst: TStringList;
+begin
+  // Loads file contents for properties that contain file names
+  // Be aware that you can only run this once, because after the property contains file contents, it no longer contains a file name, so this won't work
+  lst := nil;
+  try`
+    lst := TStringList.Create;
+    brk_svr.Security.Certificate := LoadStringFromFile(brk_svr.Security.Certificate, lst);  // cert.pem
+    brk_svr.Security.PrivateKey := LoadStringFromFile(brk_svr.Security.PrivateKey, lst);  // key.pem
+    brk_svr.Security.DHParams := LoadStringFromFile(brk_svr.Security.DHParams, lst);  // dhparams.pem
+    brk_svr.Security.Trust := LoadStringFromFile(brk_svr.Security.Trust, lst);   // root.pem
+  finally
+    lst.Free;
+  end;
+end;`
 
 We are now ready to run...
 
@@ -183,8 +183,8 @@ Save the file.
 
 Run the following commands:
 
-openssl req -x509 -nodes -new -sha256 -days 1024 -newkey rsa:2048 -keyout RootCA.key -out RootCA.pem -subj "/C=US/CN=Example-Root-CA"
-openssl x509 -outform pem -in RootCA.pem -out RootCA.crt
+`openssl req -x509 -nodes -new -sha256 -days 1024 -newkey rsa:2048 -keyout RootCA.key -out RootCA.pem -subj "/C=US/CN=Example-Root-CA"
+openssl x509 -outform pem -in RootCA.pem -out RootCA.crt`
 
 Create a file named domains.ext that contains the following text, and place it in the same folder as your OpenSSL .exe:
 
